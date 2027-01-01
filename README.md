@@ -1,43 +1,67 @@
 # VoiceMap
 
-*Hear a place through short voice stories.*
+*Every place has a voice.*
 
-**In Development · Android · v0.1.0-alpha source preview**
+VoiceMap is an Android app for listening to stories by area and recording private voice notes.
 
-Text reviews can describe a neighborhood but miss how it sounds. VoiceMap lets you browse short recordings by approximate area, listen before sharing and keep a take private. The default experience uses six fictional stories, synthetic narration and an illustrated map. There is no public community service.
+**In Development** · [Alpha release](https://github.com/somendra439/VoiceMap/releases/tag/v0.1.0-alpha) · [Watch the demo (39 seconds, silent)](screenshots/demo.mp4)
 
-[View or download the silent Android walkthrough](screenshots/demo.mp4) · [Verification](docs/RELEASE.md) · [Feature catalogue](docs/FEATURES.md) · [Security](SECURITY.md)
+## Android gallery
 
-## Run without credentials
+| Explore | Record | Preview | Text-to-speech |
+|---|---|---|---|
+| ![Illustrated map with story pins](screenshots/v1-explore.png) | ![Recording timer with silent emulator input](screenshots/recording.png) | ![Paused draft preview](screenshots/preview-paused.png) | ![Android voice and speed controls](screenshots/phase08-ready.png) |
 
-Use Flutter 3.44.8 with Dart 3.12.2, Temurin JDK 25, Android SDK platform 36, platform tools and an Android target (tested on API 36). The first build needs internet for packages and Gradle. Review any SDK terms yourself. No account, token, model, Node, Python or environment file is required.
+These are Android screenshots with synthetic content. The video shows the standalone app, then stills from the optional local backend.
+
+<details>
+<summary>Local submissions, transcription and insights</summary>
+
+| Pending submission | Machine transcript | Reviewed text and insights |
+|---|---|---|
+| ![Private test post](screenshots/phase05-pending.png) | ![Train announcement with a recognition error](screenshots/phase06-completed.png) | ![Corrected time and generated insights](screenshots/phase07-result.png) |
+
+</details>
+
+## Features
+
+- Browse six sample stories on an illustrated map or in a list. Filter by category.
+- Search by approximate area without sharing a precise location.
+- Record up to 60 seconds, pause or seek during playback, and save or delete local drafts.
+- Listen to sample text or private insights with an installed Android voice.
+- With the local backend, submit test audio, correct a transcript and request a summary, tags, a category suggestion and a follow-up question.
+
+## Run locally
+
+The standalone demo needs no account, API key or backend. The first build downloads dependencies.
+
+Tested with Flutter 3.44.8, Dart 3.12.2, Temurin JDK 25 and Android SDK 36. Start an emulator or connect an Android phone, then run these commands from a terminal.
 
 ```sh
-cd app
+git clone https://github.com/somendra439/VoiceMap.git
+cd VoiceMap/app
 flutter pub get --enforce-lockfile
 flutter devices
 flutter run -d emulator-5554
 ```
 
-Substitute the ID of your running emulator or phone. See the [Windows JDK workaround](VERIFICATION.md#run-locally) if Android Studio selects a broken runtime.
+Replace `emulator-5554` with your device ID. [Windows JDK setup](VERIFICATION.md#run-locally)
 
-1. On **Explore**, filter by category, tap a pin or open **List view**, then play a story. Try **Sample speech** in Details with an installed offline voice.
-2. On **Record**, tap the microphone to request permission. Stop within a minute or wait for auto-stop. Preview, pause, seek and save a private draft.
-3. Reopen **My voices** after restarting. Delete a draft only if you intend to remove its files. **Privacy & settings → Reset demo** restores sample settings and leaves recordings intact.
+Try **Explore → List view** to play a story. To keep a recording, choose **Record → Save draft**. Find it under **My voices** after restarting. **Reset demo** leaves drafts intact.
 
-## Android gallery
+## Technology
 
-The video shows the standalone app in motion followed by labeled stills of optional local services. These Android screenshots come from release testing and earlier feature checks. The recording trace shows silent emulator input. Preview bars show playback progress. All posts, test speech and locations shown are synthetic.
+| Component | Tools |
+|---|---|
+| Android app | Flutter, Dart, Kotlin |
+| Audio | MediaRecorder, audioplayers, Android TextToSpeech |
+| Location | geolocator, optional Mapbox Maps SDK |
+| Local backend | Firebase Emulator Suite with Auth, Firestore, Storage and Node.js Functions |
+| Local AI | FFmpeg, Faster-Whisper, Ollama with Qwen3 1.7B |
 
-| Explore | Recording | Preview | Device speech |
-|---|---|---|---|
-| ![Demo pins](screenshots/v1-explore.png) | ![Timer with silent input](screenshots/recording.png) | ![Paused preview](screenshots/preview-paused.png) | ![Installed voice controls](screenshots/phase08-ready.png) |
+Optional setup guides cover [Firebase emulators](VERIFICATION.md#start-the-backend), [transcription](VERIFICATION.md#optional-setup-on-windows), [Ollama](VERIFICATION.md#optional-ollama-setup) and [Mapbox](VERIFICATION.md#explore-with-or-without-mapbox). See [.env.example](.env.example) for configuration names.
 
-| Optional local backend | Private transcription | Reviewed insights |
-|---|---|---|
-| ![Pending synthetic submission](screenshots/phase05-pending.png) | ![Machine transcript with a recognition error](screenshots/phase06-completed.png) | ![Corrected train announcement and generated insights](screenshots/phase07-result.png) |
-
-## How it works
+## Architecture
 
 ```mermaid
 flowchart TD
@@ -62,20 +86,16 @@ flowchart TD
   API -. confirmed review .-> LLM[Ollama · Qwen3 1.7B]
 ```
 
-Flutter uses small ChangeNotifiers and a Kotlin platform channel. Drafts use AAC in M4A files and app-private metadata. Location is optional and snapped to roughly 1 km cells. A coarse area and a voice can still identify someone. [Architecture and authorization](docs/ARCHITECTURE.md) · [Engineering decisions](docs/DECISIONS.md)
+Drafts stay in app-private storage. Submitting a copy to the local backend requires confirmation. The app rounds location to roughly 1 km cells. A voice or an approximate area can still identify someone.
 
-## Optional paths
+[Architecture and permissions](docs/ARCHITECTURE.md) · [Engineering decisions](docs/DECISIONS.md) · [Security](SECURITY.md)
 
-- **Firebase Emulator Suite** — Install Node 26, npm, JDK 25, FFmpeg and FFprobe. In `backend/` run `npm ci --ignore-scripts`, `npm --prefix functions ci --ignore-scripts` and `npm start`. From `app/` run `flutter run -d emulator-5554 --dart-define=FIREBASE_EMULATORS=true`. Use only synthetic audio. Confirmed submissions stay pending until trusted test approval. [Loopback setup and workflow](VERIFICATION.md#start-the-backend)
-- **Local AI** — On Windows use Python 3.13, uv, PowerShell 7.4+ and curl. Follow [speech setup](VERIFICATION.md#optional-setup-on-windows) and [Ollama setup](VERIFICATION.md#optional-ollama-setup) before starting the suite. Request transcription, correct mistakes, confirm the review and select **Generate Insights**. Summary, tags, category suggestion and follow-up question stay private. Android TTS uses eligible installed voices. No hosted OpenAI or ElevenLabs integration.
-- **Mapbox** — The SDK is a build dependency. Only an authorized public token enables the live path. See [configuration, cost and privacy](VERIFICATION.md#explore-with-or-without-mapbox) and the documentation-only [.env.example](.env.example). Rebuild without defines to return to standalone. Live rendering is unverified.
+## Limitations
 
-## Verification and limits
+- There is no production backend or public posting. Live Mapbox rendering remains unverified.
+- English transcription can be wrong. Hindi and Hinglish recognition and pronunciation were unreliable. Generated summaries may repeat the input.
+- Emulator launches sometimes timed out before the app appeared. The Firebase CLI has three moderate [audit findings](SECURITY.md#dependency-exposure).
 
-From `app/`, run `dart format --output=none --set-exit-if-changed lib test`, `flutter analyze`, `flutter test -r expanded` and `flutter build apk --debug`. From `backend/` with the suite stopped, run `npm test`. The [release checks](docs/RELEASE.md) include 52 passing Flutter tests and 21 passing backend tests with optional local models enabled.
+[Test results](docs/RELEASE.md) · [Features](docs/FEATURES.md) · [Roadmap](docs/ROADMAP.md) · [Changelog](CHANGELOG.md)
 
-English recognition can be wrong. Hindi and Hinglish transcription failed quality checks. Local summaries often repeat the source. Hindi speech needs an installed voice and mixed pronunciation was poor. Device startup varies. No production deployment, public posting or moderation service is available.
-
-## Next steps and rights
-
-[V2 plans](docs/ROADMAP.md) include onboarding, phone verification, a redesigned map, voice replies and accessibility improvements. [Changelog](CHANGELOG.md) · [All rights reserved](LICENSE) for original work · [Third-party notices](THIRD_PARTY.md)
+[All rights reserved](LICENSE) · [Third-party notices](THIRD_PARTY.md)

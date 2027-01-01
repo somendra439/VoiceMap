@@ -4,6 +4,19 @@
 
 Tested Git trees — app `f38cc4059f2fb8f2bcec0bad1dfee72643fee1df`, backend `a625d3817d3321086546bb527ff693069e12d4c1`.
 
+## Repeat the checks
+
+From `app/`, run the following commands in order.
+
+```sh
+dart format --output=none --set-exit-if-changed lib test
+flutter analyze
+flutter test -r expanded
+flutter build apk --debug
+```
+
+For backend tests, follow the [emulator setup](../VERIFICATION.md#start-the-backend). Stop any running suite and run `npm test` from `backend/`. To include the real models, prepare the [speech fixtures](../VERIFICATION.md#optional-setup-on-windows) and enable the [Ollama integration test](../VERIFICATION.md#optional-ollama-setup).
+
 ## Test boundary
 
 - Windows, Flutter 3.44.8, Dart 3.12.2, Android SDK 36, isolated Temurin 25.0.4.1, Gradle 9.1.0. JDK warnings remain. Android Studio's bundled JBR was previously unusable and SDK license status requires personal review.
