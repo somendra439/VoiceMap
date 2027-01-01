@@ -1,0 +1,76 @@
+[
+  {
+    "id": "corner",
+    "sampleArea": [40.748, -74.000],
+    "title": "A quiet corner of the city",
+    "category": "Story",
+    "seconds": 28,
+    "tags": [
+      "Places",
+      "Quiet"
+    ],
+    "transcript": "There’s a peaceful spot near the park where the city feels a little quieter. Worth stopping by in the morning. I went there before the shops opened. A man was folding his paper on the bench, and a little dog was chasing its own shadow. For once, I let the first bus go by."
+  },
+  {
+    "id": "walk",
+    "sampleArea": [40.821, -73.990],
+    "title": "Morning walk",
+    "category": "Story",
+    "seconds": 32,
+    "tags": [
+      "Morning",
+      "Walks"
+    ],
+    "transcript": "I left the house a little earlier today and took the path around the gardens. The gate was open. Someone had put a bowl of water beside it for the dogs. I watched a sparrow land on the edge and take a tiny bath. I had been worrying about the day ahead. Somehow, after that, I wasn’t in such a hurry.",
+    "status": "Published"
+  },
+  {
+    "id": "cafe",
+    "sampleArea": [40.751, -73.969],
+    "title": "Local café tip",
+    "category": "Place",
+    "seconds": 41,
+    "tags": [
+      "Coffee",
+      "Local"
+    ],
+    "transcript": "If you’re looking for somewhere to read, try the little café by the old market. Most people sit by the window. Walk past the counter and there’s a courtyard with a lemon tree and three blue tables. The owner keeps a shelf of books out there. You can leave one and take another. Yesterday I found a train ticket tucked into a collection of poems. I left it on the same page for the next reader.",
+    "status": "Published"
+  },
+  {
+    "id": "rain",
+    "sampleArea": [40.721, -73.991],
+    "title": "After the rain",
+    "category": "Thought",
+    "seconds": 18,
+    "tags": [
+      "Weather",
+      "City"
+    ],
+    "transcript": "When the rain stops, listen for the last drops on the awnings. Each shop plays a different note. I wonder if anyone else takes the long way home just to hear them."
+  },
+  {
+    "id": "river",
+    "sampleArea": [40.715, -73.964],
+    "title": "The riverside steps",
+    "category": "Place",
+    "seconds": 52,
+    "tags": [
+      "River",
+      "Walks"
+    ],
+    "transcript": "There are wide stone steps along the river bend. I used to think they led to a ferry, until somebody told me the ferry stopped running years ago. Now families bring dinner here on warm evenings. The very bottom step disappears when the tide comes in. If you sit higher up, you can watch the reflections of the bridge lights come apart whenever a boat passes. My favorite time to visit is just before sunset. The rowers are coming back and for a few minutes all you can hear is the soft knock of oars against wood."
+  },
+  {
+    "id": "thought",
+    "title": "A small thought",
+    "category": "Thought",
+    "seconds": 18,
+    "tags": [
+      "Quiet",
+      "Home"
+    ],
+    "transcript": "Every evening a square of sunlight moves across the opposite wall. Today I put my chair in its path and waited for it. It felt good to let something come to me.",
+    "status": "Draft"
+  }
+]

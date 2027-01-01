@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- Flutter generates this path on Windows. Java accepts the drive colon
+         after '=' and the backslashes are already escaped. No project paths. -->
+    <issue id="PropertyEscape">
+        <ignore regexp="local[.]properties$" />
+    </issue>
+    <!-- Only a one-shot foreground fix is used. Revisit before enabling a
+         foreground notification in geolocator. Keep other callers checked. -->
+    <issue id="NotificationPermission">
+        <ignore regexp="usage from com[.]baseflow[.]geolocator[.]location[.]BackgroundNotification" />
+    </issue>
+</lint>

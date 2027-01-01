@@ -1,0 +1,11 @@
+{
+  "name": "voicemap-emulators",
+  "private": true,
+  "devDependencies": {
+    "firebase-tools": "16.0.1"
+  },
+  "scripts": {
+    "start": "node suite.js",
+    "test": "node suite.js test"
+  }
+}

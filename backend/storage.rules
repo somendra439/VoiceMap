@@ -1,0 +1,8 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // No download URLs or direct writes. The authenticated function checks
+    // ownership and current visibility on every transfer.
+    match /{path=**} { allow read, write: if false; }
+  }
+}

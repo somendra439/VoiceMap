@@ -1,0 +1,8 @@
+# Third-party materials
+
+- Inter is bundled under the [SIL Open Font License 1.1](app/assets/fonts/OFL.txt).
+- The Flutter Android project template and default launcher artwork come from [Flutter](https://github.com/flutter/flutter). See the [BSD notice](docs/FLUTTER_LICENSE.txt). The logo identifies template artwork, with no affiliation or endorsement.
+- The six [fictional stories](app/assets/voices.json) were rendered for this snapshot with the built-in en-us formant voice of [eSpeak NG](https://github.com/espeak-ng/espeak-ng) via espeakng-loader 0.2.4 and encoded with FFmpeg at 64 kbps. Only original spoken output is included. No engine, voice data, sampled performers, music or Windows voice files are distributed. The separate QA generator uses the same GPL tool externally.
+- Build dependencies resolve from [pub](app/pubspec.lock), Gradle and [npm](backend/package-lock.json) including the [Functions tree](backend/functions/package-lock.json). Mapbox Maps SDK use is subject to [Mapbox terms](https://www.mapbox.com/legal/tos) including attribution and usage conditions. This source snapshot includes no SDK binaries, map tiles or APK.
+- Optional local tools and models are separate downloads. [Faster-Whisper](https://github.com/SYSTRAN/faster-whisper) and [Whisper](https://github.com/openai/whisper) use MIT terms. See the [converted base model](https://huggingface.co/Systran/faster-whisper-base), [Ollama](https://github.com/ollama/ollama) and [Qwen3 1.7B](https://huggingface.co/Qwen/Qwen3-1.7B) (Apache 2.0 for Qwen). Android speech uses voices installed on the device. No model or TTS voice pack is included.
+- Review upstream licenses and trademark rules again before distributing any built application.
